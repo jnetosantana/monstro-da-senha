@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- A trava: o navegador recusa qualquer conexão, formulário, imagem ou script de fora. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Monstro da Senha</title>
+  <meta name="description" content="Toda senha tem um bicho dentro. Descubra se o da sua é minhoca ou dragão, sem digitar a senha.">
+  <meta name="theme-color" content="#8cc3ea">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo" id="topo" hidden>
+    <button type="button" class="marca" data-ir="capa" aria-label="Monstro da Senha, voltar para a capa"></button>
+    <nav aria-label="Partes do site">
+      <button type="button" data-ir="quiz">Quiz</button>
+      <button type="button" data-ir="laboratorio">Laboratório</button>
+      <button type="button" data-ir="dragao">Dragão</button>
+    </nav>
+  </header>
+
+  <main class="folheto">
+    <svg id="palco" class="palco" viewBox="0 0 640 600" role="img" aria-label="Um dragão em xilogravura"></svg>
+    <div class="texto" id="texto"></div>
+  </main>
+
+  <footer class="rodape">
+    <details>
+      <summary>Como sei que nada sai daqui?</summary>
+      <p>O site não salva nem envia o que você escreve. A página ainda leva uma trava que manda o navegador recusar conexões para fora, e tudo continua funcionando com a internet desligada: faça o teste.</p>
+      <p>Mesmo assim, você não tem como ter certeza absoluta só olhando para um site. Por isso a regra vale para todos, inclusive este: senha de verdade só se digita no lugar dela.</p>
+    </details>
+    <details>
+      <summary>De onde vem o tempo para quebrar?</summary>
+      <p>É uma estimativa. O site procura nomes, datas, sequências e palavras comuns, calcula quantas tentativas um programa de ataque precisaria e divide pela velocidade dele.</p>
+      <p>O tempo grande supõe um site que vazou e guardava mal as senhas: 10 bilhões de tentativas por segundo. O segundo tempo supõe um site cuidadoso: 10 mil por segundo. No quiz a conta é mais aproximada, porque o site só conhece a sua descrição.</p>
+    </details>
+  </footer>
+
+  <p id="aviso" class="so-leitor" role="status" aria-live="polite"></p>
+  <noscript><p class="sem-js">Os monstros são desenhados na hora pelo seu navegador. Ative o JavaScript para vê-los.</p></noscript>
+
+  <script src="js/palavras.js"></script>
+  <script src="js/forca.js"></script>
+  <script src="js/letras.js"></script>
+  <script src="js/bicho.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
